@@ -1,92 +1,138 @@
-name: Build Android APK
+name: Build Multi Apps APK
+
+permissions:
+  contents: write
 
 on:
   push:
     branches: [ "main", "master" ]
+    paths:
+      - "apps/**"
   workflow_dispatch:
+    inputs:
+      app_slug:
+        description: "اسم مجلد التطبيق داخل apps"
+        required: false
+        default: ""
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+
       - uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "17"
+
       - run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
-      - id: cfg
+
+      - id: target
         run: |
-          APP_NAME="CodePocketApp"
-          PKG_ID="com.codepocket.app"
-          VER_NAME="1.0.0"
-          VER_CODE="1"
-          if [ -f "app-config.json" ]; then
-            APP_NAME=$(node -e "const d=require('./app-config.json'); console.log(d.appName||'CodePocketApp')" 2>/dev/null || echo "CodePocketApp")
-            PKG_ID=$(node -e "const d=require('./app-config.json'); console.log(d.packageId||'com.codepocket.app')" 2>/dev/null || echo "com.codepocket.app")
-            VER_NAME=$(node -e "const d=require('./app-config.json'); console.log(d.versionName||'1.0.0')" 2>/dev/null || echo "1.0.0")
-            VER_CODE=$(node -e "const d=require('./app-config.json'); console.log(d.versionCode||'1')" 2>/dev/null || echo "1")
+          SLUG="${{ inputs.app_slug }}"
+          if [ -z "$SLUG" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep '^apps/' | cut -d'/' -f2 | head -n 1 || true)
+            if [ -n "$CHANGED" ]; then
+              SLUG="$CHANGED"
+            else
+              SLUG=$(ls -1 apps 2>/dev/null | head -n 1 || true)
+            fi
           fi
+          if [ -z "$SLUG" ] || [ ! -d "apps/$SLUG" ]; then
+            echo "لا يوجد مجلد تطبيق صالح داخل apps"
+            exit 1
+          fi
+
+          SAFE_SLUG=$(echo "$SLUG" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]//g')
+          [ -z "$SAFE_SLUG" ] && SAFE_SLUG="app"
+
+          APP_NAME=$(node -e "
+            const fs = require('fs');
+            try {
+              const c = JSON.parse(fs.readFileSync('apps/$SLUG/config.json', 'utf8'));
+              const n = String(c.appName || '').replace(/[^a-zA-Z0-9]/g, '');
+              console.log(n || '$SAFE_SLUG');
+            } catch (e) { console.log('$SAFE_SLUG'); }
+          ")
+
+          PKG_ID=$(node -e "
+            const fs = require('fs');
+            try {
+              const c = JSON.parse(fs.readFileSync('apps/$SLUG/config.json', 'utf8'));
+              const p = String(c.packageId || '').toLowerCase().replace(/[^a-z0-9._]/g, '');
+              console.log(/^[a-z][a-z0-9_]*(.[a-z0-9_]+)+$/.test(p) ? p : 'com.codepocket.$SAFE_SLUG');
+            } catch (e) { console.log('com.codepocket.$SAFE_SLUG'); }
+          ")
+
+          VER_NAME=$(node -e "
+            const fs = require('fs');
+            try {
+              const c = JSON.parse(fs.readFileSync('apps/$SLUG/config.json', 'utf8'));
+              const v = String(c.versionName || '1.0.0').replace(/[^0-9.]/g, '');
+              console.log(v || '1.0.0');
+            } catch (e) { console.log('1.0.0'); }
+          ")
+
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "app_name=$APP_NAME" >> $GITHUB_OUTPUT
           echo "pkg_id=$PKG_ID" >> $GITHUB_OUTPUT
           echo "ver_name=$VER_NAME" >> $GITHUB_OUTPUT
-          echo "ver_code=$VER_CODE" >> $GITHUB_OUTPUT
-      - run: |
-          mkdir -p www
-          if [ -f "package.json" ] && grep -q '"build"' package.json; then
-            npm install
-            npm run build || true
-            [ -d "dist" ] && cp -r dist/* www/ 2>/dev/null || true
-            [ -d "build" ] && cp -r build/* www/ 2>/dev/null || true
+
+      - name: Prepare app workspace
+        run: |
+          rm -rf cap_work
+          mkdir -p cap_work/www
+          cp -r "apps/${{ steps.target.outputs.slug }}"/* cap_work/www/
+          if [ ! -f "cap_work/www/index.html" ]; then
+            FIRST_HTML=$(find cap_work/www -maxdepth 2 -name "*.html" | head -n 1)
+            if [ -n "$FIRST_HTML" ]; then
+              cp "$FIRST_HTML" cap_work/www/index.html
+            else
+              echo "<h1>${{ steps.target.outputs.app_name }}</h1>" > cap_work/www/index.html
+            fi
           fi
-          if [ ! -f "www/index.html" ]; then
-            if [ -f "index.html" ]; then cp index.html www/index.html
-            elif [ -f "project.html" ]; then cp project.html www/index.html
-            else echo "<h1>App Ready</h1>" > www/index.html; fi
-          fi
-          for f in *.html *.css *.js *.json *.svg *.png *.jpg *.jpeg *.webp; do
-            [ -f "$f" ] && [ "$f" != "project.html" ] && [ "$f" != "app-config.json" ] && cp "$f" www/ 2>/dev/null || true
-          done
-          [ -d "src" ] && cp -r src www/ 2>/dev/null || true
-          [ -d "assets" ] && cp -r assets www/ 2>/dev/null || true
-          [ -d "public" ] && cp -r public/* www/ 2>/dev/null || true
-      - run: |
-          if [ ! -f "package.json" ]; then npm init -y; fi
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "${{ steps.cfg.outputs.app_name }}" "${{ steps.cfg.outputs.pkg_id }}" --web-dir=www
+
+      - name: Build APK
+        run: |
+          set -o pipefail
+          cd cap_work
+          npm init -y > /dev/null 2>&1
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "${{ steps.target.outputs.app_name }}" "${{ steps.target.outputs.pkg_id }}" --web-dir=www
           npx cap add android
           npx cap sync android
-      - run: |
-          if [ -f "android/app/build.gradle" ]; then
-            sed -i "s/versionCode [0-9]*/versionCode ${{ steps.cfg.outputs.ver_code }}/g" android/app/build.gradle || true
-            sed -i 's/versionName "[^"]*"/versionName "${{ steps.cfg.outputs.ver_name }}"/g' android/app/build.gradle || true
-          fi
-          if [ -f "app-config.json" ] && [ -f "android/app/src/main/AndroidManifest.xml" ]; then
-            node -e '
-              const fs = require("fs");
-              const cfg = JSON.parse(fs.readFileSync("app-config.json", "utf8"));
-              const perms = Array.isArray(cfg.permissions) ? cfg.permissions : ["android.permission.INTERNET"];
-              let m = fs.readFileSync("android/app/src/main/AndroidManifest.xml", "utf8");
-              for (const p of perms) {
-                if (!m.includes(p)) m = m.replace(/<application/, "<uses-permission android:name=\"" + p + "\" />\n    <application");
-              }
-              fs.writeFileSync("android/app/src/main/AndroidManifest.xml", m, "utf8");
-            ' || true
-          fi
-          if [ -f "icon.png" ]; then
+
+          if [ -f "www/icon.png" ] && file www/icon.png | grep -qi "PNG image"; then
             for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-              [ -d "android/app/src/main/res/$dir" ] && cp icon.png "android/app/src/main/res/$dir/ic_launcher.png" || true
+              [ -d "android/app/src/main/res/$dir" ] && cp www/icon.png "android/app/src/main/res/$dir/ic_launcher.png" && cp www/icon.png "android/app/src/main/res/$dir/ic_launcher_round.png" || true
             done
           fi
-      - run: |
+
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tail -n 80
+
       - uses: actions/upload-artifact@v4
         with:
-          name: app-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: app-apk-${{ steps.target.outputs.slug }}
+          path: cap_work/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: ignore
+
+      - name: Publish APK to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK_PATH=$(find cap_work/android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          if [ -n "$APK_PATH" ]; then
+            OUT_NAME="${{ steps.target.outputs.slug }}-v${{ steps.target.outputs.ver_name }}.apk"
+            cp "$APK_PATH" "./$OUT_NAME"
+            TAG="${{ steps.target.outputs.slug }}-v${{ steps.target.outputs.ver_name }}-${{ github.run_number }}"
+            gh release create "$TAG" "./$OUT_NAME" --title "${{ steps.target.outputs.app_name }} (${{ steps.target.outputs.slug }})" --notes "Auto build for apps/${{ steps.target.outputs.slug }}" || true
+          fi
