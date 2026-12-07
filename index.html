@@ -1,1 +1,1906 @@
-<!DOCTYPE html><html><head><title>App</title></head><body><h1>Ready</h1></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>CodePocket Pro</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --surface-3: #1e2c45;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.15);
+      --primary-border: rgba(99, 102, 241, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --preview-bg: #ffffff;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-border: rgba(79, 70, 229, 0.25);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.12);
+      --warning: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --preview-bg: #ffffff;
+    }
+
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .ico-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .ico-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .app {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      background: var(--bg);
+      border-inline: 1px solid var(--border);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      min-height: 58px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .file-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 10px;
+      min-height: 40px;
+      flex: 1;
+      min-width: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    .file-pill:focus-within {
+      border-color: var(--primary);
+    }
+
+    .file-name-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      min-width: 0;
+    }
+
+    .ext-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-icon { width: 40px; padding: 0; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--success);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: var(--danger);
+    }
+
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .view-panel.active { display: flex; }
+
+    .editor-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      background: var(--bg);
+    }
+
+    .gutter {
+      width: 44px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 12px 4px;
+      text-align: center;
+      overflow: hidden;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .code-textarea {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      line-height: 1.55;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: var(--preview-bg);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .status-dot { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .dot.unsaved { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn.active, .dock-btn:active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .dock-btn.pocket-trigger {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .app-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app-overlay.open { display: flex; }
+
+    .app-window {
+      width: 100%;
+      max-width: 590px;
+      max-height: 87dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .window-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .pocket-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pocket-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pocket-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .window-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pocket-section { display: none; flex-direction: column; gap: 12px; }
+    .pocket-section.active { display: flex; }
+
+    .tool-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .card-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .input-field, .select-field {
+      width: 100%;
+      min-height: 42px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-field:focus, .select-field:focus {
+      border-color: var(--primary);
+    }
+
+    .card-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .app-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .app-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .app-card-icon.trash { background: var(--danger-soft); color: var(--danger); }
+    .app-card-icon.staged { background: var(--success-soft); color: var(--success); }
+
+    .item-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .item-title { font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .item-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .perm-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+
+    .perm-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .perm-check { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+
+    .icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .icon-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .progress-row { display: flex; flex-direction: column; gap: 6px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .track { width: 100%; height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: var(--primary); border-radius: 99px; transition: width 0.25s ease; }
+    .fill.build { background: var(--warning); }
+    .fill.ok { background: var(--success); }
+    .fill.fail { background: var(--danger); }
+
+    .release-box { display: none; flex-direction: column; gap: 8px; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .release-box.show { display: flex; }
+    .release-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .release-name { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; }
+
+    .result-banner { display: none; padding: 10px 12px; border-radius: 12px; font-size: 12px; line-height: 1.55; word-break: break-word; }
+    .result-banner.show { display: block; }
+    .result-banner.ok { background: var(--success-soft); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .result-banner.fail { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.35); }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 66px);
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92%;
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; }
+    .toast.ok { border-color: var(--success); color: var(--success); }
+    .toast.fail { border-color: var(--danger); color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-badge" title="CodePocket Pro">
+        <svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      </div>
+      <div class="file-pill">
+        <svg class="ico ico-sm" style="color:var(--muted)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        <input id="fileNameInput" class="file-name-input" type="text" value="index.html" aria-label="اسم الملف" />
+        <span id="autoExtBadge" class="ext-badge">.HTML</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggleBtn" class="btn btn-icon" type="button" title="تبديل المظهر">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button id="saveFileBtn" class="btn btn-success" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          <span>حفظ</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="editorView" class="view-panel active">
+        <div class="editor-wrap">
+          <div id="gutter" class="gutter" aria-hidden="true">1</div>
+          <textarea id="codeEditor" class="code-textarea" spellcheck="false" placeholder="اكتب أو الصق الكود هنا... التطبيق ينشئ كل شيء تلقائياً في GitHub"></textarea>
+        </div>
+        <div class="status-strip">
+          <span class="status-dot">
+            <span id="saveDot" class="dot"></span>
+            <span id="saveStatusText">جاهز</span>
+          </span>
+          <span id="metricsText">1 سطر • 0 حرف</span>
+        </div>
+      </section>
+
+      <section id="previewView" class="view-panel">
+        <div class="preview-bar">
+          <span class="preview-label">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span id="previewInfo">معاينة حية</span>
+          </span>
+          <button id="refreshPreviewBtn" class="btn" type="button">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span>تحديث</span>
+          </button>
+        </div>
+        <iframe id="previewFrame" class="preview-frame" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
+      </section>
+    </main>
+
+    <nav class="bottom-dock">
+      <button id="navEditorBtn" class="dock-btn active" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span>المحرر</span>
+      </button>
+      <button id="navPreviewBtn" class="dock-btn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>المعاينة</span>
+      </button>
+      <button id="navGithubBtn" class="dock-btn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        <span>GitHub</span>
+      </button>
+      <button id="navPocketBtn" class="dock-btn pocket-trigger" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        <span>الأدوات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Tools Panel -->
+  <div id="pocketOverlay" class="app-overlay">
+    <div class="app-window">
+      <div class="window-header">
+        <span class="window-title">
+          <svg class="ico" style="color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <span>الأدوات والتحديد التلقائي</span>
+        </span>
+        <button id="closePocketBtn" class="btn btn-icon" type="button" aria-label="إغلاق">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="pocket-tabs">
+        <button class="pocket-tab active" data-ptab="edit" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"></path><path d="M15 16v-2"></path><path d="M8 9h2"></path><path d="M20 9h2"></path><path d="m3 21 9-9"></path></svg>
+          <span>تعديل</span>
+        </button>
+        <button class="pocket-tab" data-ptab="files" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>ملفات/ZIP</span>
+        </button>
+        <button class="pocket-tab" data-ptab="store" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>إعدادات</span>
+        </button>
+        <button class="pocket-tab" data-ptab="search" type="button">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>بحث</span>
+        </button>
+      </div>
+
+      <div class="window-body">
+        <div id="ptab-edit" class="pocket-section active">
+          <div class="tool-grid-2">
+            <button id="autoDetectNowBtn" class="btn btn-primary" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"></path><path d="M15 16v-2"></path><path d="M8 9h2"></path><path d="M20 9h2"></path><path d="m3 21 9-9"></path></svg>
+              <span>تحديد تلقائي شامل</span>
+            </button>
+            <button id="copyAllBtn" class="btn" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>نسخ الكود</span>
+            </button>
+            <button id="pasteCodeBtn" class="btn" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+              <span>لصق كود</span>
+            </button>
+            <button id="formatCodeBtn" class="btn" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg>
+              <span>تنسيق الكود</span>
+            </button>
+          </div>
+          <div class="card-box">
+            <span class="field-label">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>النتيجة التلقائية للكود الحالي</span>
+            </span>
+            <span id="detectedSummaryText" class="item-sub">الصيغة: .html • التطبيق: CodePocketApp • الصلاحيات: INTERNET</span>
+          </div>
+          <div class="tool-grid-2">
+            <button id="downloadFileBtn" class="btn btn-success" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>تحميل الملف</span>
+            </button>
+            <button id="clearEditorBtn" class="btn btn-danger" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>تفريغ المحتوى</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="ptab-files" class="pocket-section">
+          <div class="tool-grid-2">
+            <button id="multiUploadBtn" class="btn btn-primary" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>رفع ملفات / ZIP</span>
+            </button>
+            <button id="newEmptyProjectBtn" class="btn btn-success" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+              <span>حفظ وتفريغ</span>
+            </button>
+          </div>
+          <input id="multiFileInput" type="file" multiple style="display:none" />
+
+          <div class="tool-grid-2">
+            <button id="importFileBtn" class="btn" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              <span>استيراد ملف واحد</span>
+            </button>
+            <button id="discardCurrentBtn" class="btn btn-danger" type="button">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              <span>إهمال الحالي</span>
+            </button>
+          </div>
+          <input id="fileImportInput" type="file" style="display:none" />
+
+          <div class="card-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="stagedFilesCountLabel" class="field-label">ملفات مجهّزة للرفع (0)</span>
+              <button id="clearStagedFilesBtn" class="btn btn-danger" type="button" style="min-height:30px;padding:0 8px;font-size:11px;">مسح</button>
+            </div>
+            <div id="stagedFilesList" class="card-stack"></div>
+          </div>
+
+          <div class="card-box">
+            <span class="field-label">المشاريع المحفوظة</span>
+            <div id="filesList" class="card-stack"></div>
+          </div>
+
+          <div class="card-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="field-label">سلة الحذف</span>
+              <button id="emptyTrashBtn" class="btn btn-danger" type="button" style="min-height:30px;padding:0 8px;font-size:11px;">إفراغ</button>
+            </div>
+            <div id="trashList" class="card-stack"></div>
+          </div>
+        </div>
+
+        <div id="ptab-store" class="pocket-section">
+          <button id="autoFillStoreBtn" class="btn btn-primary" type="button">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"></path><path d="M15 16v-2"></path><path d="M8 9h2"></path><path d="M20 9h2"></path><path d="m3 21 9-9"></path></svg>
+            <span>تحديد تلقائي من الكود</span>
+          </button>
+
+          <div class="card-box">
+            <div class="field-group">
+              <label class="field-label" for="storeAppNameInput">اسم التطبيق</label>
+              <input id="storeAppNameInput" class="input-field" type="text" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="storePackageIdInput">Package ID</label>
+              <input id="storePackageIdInput" class="input-field" type="text" dir="ltr" />
+            </div>
+            <div class="tool-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="storeVersionNameInput">Version Name</label>
+                <input id="storeVersionNameInput" class="input-field" type="text" dir="ltr" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="storeVersionCodeInput">Version Code</label>
+                <input id="storeVersionCodeInput" class="input-field" type="number" min="1" dir="ltr" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <span class="field-label">أيقونة التطبيق</span>
+            <div class="icon-preview-box">
+              <img id="appIconPreview" class="icon-thumb" src="" alt="" style="display:none;" />
+              <div id="appIconPlaceholder" class="icon-thumb" style="display:grid;place-items:center;color:var(--muted);">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <div class="item-meta">
+                <span id="appIconNameText" class="item-title">بدون أيقونة</span>
+                <span class="item-sub">تُنشأ وتُرفع تلقائياً كـ icon.png</span>
+              </div>
+            </div>
+            <div class="tool-grid-2">
+              <button id="pickIconBtn" class="btn btn-primary" type="button">اختيار أيقونة</button>
+              <button id="clearIconBtn" class="btn btn-danger" type="button">حذف الأيقونة</button>
+            </div>
+            <input id="appIconInput" type="file" accept="image/*" style="display:none" />
+          </div>
+
+          <div class="card-box">
+            <span class="field-label">الصلاحيات (يتم تحديدها تلقائياً ويمكنك تعديلها)</span>
+            <div id="permissionsGrid" class="perm-grid"></div>
+          </div>
+
+          <button id="saveStoreConfigBtn" class="btn btn-success" type="button">حفظ الإعدادات</button>
+        </div>
+
+        <div id="ptab-search" class="pocket-section">
+          <div class="field-group">
+            <label class="field-label" for="searchInput">بحث</label>
+            <input id="searchInput" class="input-field" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="replaceInput">استبدال بـ</label>
+            <input id="replaceInput" class="input-field" type="text" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span id="matchCounter" class="item-sub">0 نتيجة</span>
+            <div style="display:flex;gap:6px;">
+              <button id="findNextBtn" class="btn" type="button">التالي</button>
+              <button id="replaceOneBtn" class="btn" type="button">استبدال</button>
+              <button id="replaceAllBtn" class="btn btn-primary" type="button">الكل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Panel -->
+  <div id="githubOverlay" class="app-overlay">
+    <div class="app-window">
+      <div class="window-header">
+        <span class="window-title">
+          <svg class="ico" style="color:var(--primary)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          <span>GitHub إنشاء تلقائي وبناء APK</span>
+        </span>
+        <button id="closeGithubBtn" class="btn btn-icon" type="button" aria-label="إغلاق">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="window-body">
+        <div class="card-box">
+          <div class="field-group">
+            <label class="field-label" for="ghUserInput">اسم المستخدم</label>
+            <input id="ghUserInput" class="input-field" type="text" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ghTokenInput">التوكن (Token)</label>
+            <input id="ghTokenInput" class="input-field" type="password" autocomplete="off" />
+          </div>
+          <button id="verifyAndLoadReposBtn" class="btn btn-success" type="button">حفظ وجلب المستودعات</button>
+        </div>
+
+        <div class="card-box">
+          <div class="field-group">
+            <label class="field-label" for="ghRepoSelect">اختر مستودعاً موجوداً</label>
+            <select id="ghRepoSelect" class="select-field">
+              <option value="">-- اختر مستودعاً --</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ghRepoInput">اسم المستودع (يُنشأ تلقائياً إن لم يكن موجوداً)</label>
+            <input id="ghRepoInput" class="input-field" type="text" autocomplete="off" />
+          </div>
+          <button id="pushGithubBtn" class="btn btn-primary" type="button" style="min-height:44px;">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg>
+            <span>رفع وبناء APK تلقائياً</span>
+          </button>
+        </div>
+
+        <div class="card-box">
+          <div class="progress-row">
+            <div class="progress-head">
+              <span id="uploadStageLabel">الرفع والإنشاء التلقائي: جاهز</span>
+              <span id="uploadPercentLabel">0%</span>
+            </div>
+            <div class="track"><div id="uploadBarFill" class="fill"></div></div>
+          </div>
+
+          <div class="progress-row">
+            <div class="progress-head">
+              <span id="buildStageLabel">البناء: جاهز</span>
+              <span id="buildPercentLabel">0%</span>
+            </div>
+            <div class="track"><div id="buildBarFill" class="fill build"></div></div>
+          </div>
+
+          <div id="releaseBox" class="release-box">
+            <div id="apkRow" class="release-row" style="display:none;">
+              <span class="release-name">
+                <svg class="ico" style="color:var(--success)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V9h14v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"></path><path d="M8.5 9 7 6"></path><path d="M15.5 9 17 6"></path></svg>
+                <span id="apkLabel">APK جاهز</span>
+              </span>
+              <button id="downloadApkBtn" class="btn btn-primary" type="button" style="min-height:34px;font-size:12px;">تنزيل APK</button>
+            </div>
+          </div>
+
+          <div id="ghResultBanner" class="result-banner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const K_PROJ = 'cp_auto_proj_v1';
+      const K_TRASH = 'cp_auto_trash_v1';
+      const K_GH = 'cp_auto_gh_v1';
+      const K_REPOS = 'cp_auto_repos_v1';
+      const K_THEME = 'cp_auto_theme_v1';
+      const K_STORE = 'cp_auto_store_v1';
+
+      const SVG_FILE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+      const SVG_FOLDER = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
+      const SVG_TRASH = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>';
+
+      const PERMS = [
+        { key: 'android.permission.INTERNET', label: 'الإنترنت (INTERNET)' },
+        { key: 'android.permission.CAMERA', label: 'الكاميرا (CAMERA)' },
+        { key: 'android.permission.RECORD_AUDIO', label: 'الميكروفون (RECORD_AUDIO)' },
+        { key: 'android.permission.ACCESS_FINE_LOCATION', label: 'الموقع (LOCATION)' },
+        { key: 'android.permission.WRITE_EXTERNAL_STORAGE', label: 'التخزين (STORAGE)' },
+        { key: 'android.permission.VIBRATE', label: 'الاهتزاز (VIBRATE)' }
+      ];
+
+      const WORKFLOW_YML = `name: Build Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+      - id: cfg
+        run: |
+          APP_NAME="CodePocketApp"
+          PKG_ID="com.codepocket.app"
+          VER_NAME="1.0.0"
+          VER_CODE="1"
+          if [ -f "app-config.json" ]; then
+            APP_NAME=$(node -e "const d=require('./app-config.json'); console.log(d.appName||'CodePocketApp')" 2>/dev/null || echo "CodePocketApp")
+            PKG_ID=$(node -e "const d=require('./app-config.json'); console.log(d.packageId||'com.codepocket.app')" 2>/dev/null || echo "com.codepocket.app")
+            VER_NAME=$(node -e "const d=require('./app-config.json'); console.log(d.versionName||'1.0.0')" 2>/dev/null || echo "1.0.0")
+            VER_CODE=$(node -e "const d=require('./app-config.json'); console.log(d.versionCode||'1')" 2>/dev/null || echo "1")
+          fi
+          echo "app_name=$APP_NAME" >> $GITHUB_OUTPUT
+          echo "pkg_id=$PKG_ID" >> $GITHUB_OUTPUT
+          echo "ver_name=$VER_NAME" >> $GITHUB_OUTPUT
+          echo "ver_code=$VER_CODE" >> $GITHUB_OUTPUT
+      - run: |
+          mkdir -p www
+          if [ -f "package.json" ] && grep -q '"build"' package.json; then
+            npm install
+            npm run build || true
+            [ -d "dist" ] && cp -r dist/* www/ 2>/dev/null || true
+            [ -d "build" ] && cp -r build/* www/ 2>/dev/null || true
+          fi
+          if [ ! -f "www/index.html" ]; then
+            if [ -f "index.html" ]; then cp index.html www/index.html
+            elif [ -f "project.html" ]; then cp project.html www/index.html
+            else echo "<h1>App Ready</h1>" > www/index.html; fi
+          fi
+          for f in *.html *.css *.js *.json *.svg *.png *.jpg *.jpeg *.webp; do
+            [ -f "$f" ] && [ "$f" != "project.html" ] && [ "$f" != "app-config.json" ] && cp "$f" www/ 2>/dev/null || true
+          done
+          [ -d "src" ] && cp -r src www/ 2>/dev/null || true
+          [ -d "assets" ] && cp -r assets www/ 2>/dev/null || true
+          [ -d "public" ] && cp -r public/* www/ 2>/dev/null || true
+      - run: |
+          if [ ! -f "package.json" ]; then npm init -y; fi
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "\${{ steps.cfg.outputs.app_name }}" "\${{ steps.cfg.outputs.pkg_id }}" --web-dir=www
+          npx cap add android
+          npx cap sync android
+      - run: |
+          if [ -f "android/app/build.gradle" ]; then
+            sed -i "s/versionCode [0-9]*/versionCode \${{ steps.cfg.outputs.ver_code }}/g" android/app/build.gradle || true
+            sed -i 's/versionName "[^"]*"/versionName "\${{ steps.cfg.outputs.ver_name }}"/g' android/app/build.gradle || true
+          fi
+          if [ -f "app-config.json" ] && [ -f "android/app/src/main/AndroidManifest.xml" ]; then
+            node -e '
+              const fs = require("fs");
+              const cfg = JSON.parse(fs.readFileSync("app-config.json", "utf8"));
+              const perms = Array.isArray(cfg.permissions) ? cfg.permissions : ["android.permission.INTERNET"];
+              let m = fs.readFileSync("android/app/src/main/AndroidManifest.xml", "utf8");
+              for (const p of perms) {
+                if (!m.includes(p)) m = m.replace(/<application/, "<uses-permission android:name=\\"" + p + "\\" />\\n    <application");
+              }
+              fs.writeFileSync("android/app/src/main/AndroidManifest.xml", m, "utf8");
+            ' || true
+          fi
+          if [ -f "icon.png" ]; then
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              [ -d "android/app/src/main/res/$dir" ] && cp icon.png "android/app/src/main/res/$dir/ic_launcher.png" || true
+            done
+          fi
+      - run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+`;
+
+      let savedProjects = JSON.parse(localStorage.getItem(K_PROJ) || '[]');
+      let trashProjects = JSON.parse(localStorage.getItem(K_TRASH) || '[]');
+      let stagedFiles = [];
+      let activeProjectId = null;
+      let latestApkArtifact = null;
+      let busy = false;
+
+      const rootEl = document.documentElement;
+      const fileNameInput = document.getElementById('fileNameInput');
+      const autoExtBadge = document.getElementById('autoExtBadge');
+      const detectedSummaryText = document.getElementById('detectedSummaryText');
+      const codeEditor = document.getElementById('codeEditor');
+      const gutter = document.getElementById('gutter');
+      const saveDot = document.getElementById('saveDot');
+      const saveStatusText = document.getElementById('saveStatusText');
+      const metricsText = document.getElementById('metricsText');
+
+      const editorView = document.getElementById('editorView');
+      const previewView = document.getElementById('previewView');
+      const previewFrame = document.getElementById('previewFrame');
+      const previewInfo = document.getElementById('previewInfo');
+
+      const pocketOverlay = document.getElementById('pocketOverlay');
+      const githubOverlay = document.getElementById('githubOverlay');
+      const toastEl = document.getElementById('toast');
+
+      function toast(msg, type = 'info') {
+        toastEl.textContent = msg;
+        toastEl.className = 'toast show' + (type === 'ok' ? ' ok' : type === 'fail' ? ' fail' : '');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastEl.className = 'toast'; }, 2400);
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function bytesToB64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(bin);
+      }
+
+      function strToB64(str) {
+        return bytesToB64(new TextEncoder().encode(str));
+      }
+
+      function detectExt(name, text) {
+        const n = (name || '').trim();
+        const dot = n.lastIndexOf('.');
+        if (dot > 0 && dot < n.length - 1) return n.slice(dot).toLowerCase();
+        const t = (text || '').trim();
+        if (!t) return '.html';
+        if (/^(<!doctype html|<html|<head|<body|<div|<section|<main)/i.test(t)) return '.html';
+        if (/^<\?xml|<svg/i.test(t)) return '.xml';
+        if (/^(\{|\[)/.test(t)) { try { JSON.parse(t); return '.json'; } catch (_) {} }
+        if (/^import\s+.*\s+from|^export\s+|function\s+\w+|const\s+\w+\s*=|document\.|window\./m.test(t)) return '.js';
+        if (/^(\.|#|@media|:root)\s*\{[\s\S]*:[\s\S]*\}/m.test(t)) return '.css';
+        if (/^#+\s+/m.test(t)) return '.md';
+        return '.html';
+      }
+
+      function autoDetectFromCode(updateFields = false) {
+        const text = codeEditor.value || '';
+        const ext = detectExt(fileNameInput.value, text);
+        autoExtBadge.textContent = ext.toUpperCase();
+
+        const titleMatch = text.match(/<title[^>]*>([^<]+)<\/title>/i);
+        const autoAppName = (titleMatch && titleMatch[1] ? titleMatch[1].trim() : '') ||
+          (fileNameInput.value.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9]/g, '') || 'CodePocketApp');
+
+        const slug = autoAppName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'myapp';
+        const autoPkg = `com.codepocket.${slug}`;
+
+        const perms = ['android.permission.INTERNET'];
+        if (/getUserMedia|camera|capture/i.test(text)) perms.push('android.permission.CAMERA');
+        if (/microphone|AudioContext|SpeechRecognition|record/i.test(text)) perms.push('android.permission.RECORD_AUDIO');
+        if (/geolocation|getCurrentPosition|watchPosition/i.test(text)) perms.push('android.permission.ACCESS_FINE_LOCATION');
+        if (/download|saveAs|Blob|FileReader/i.test(text)) perms.push('android.permission.WRITE_EXTERNAL_STORAGE');
+        if (/vibrate\s*\(/i.test(text)) perms.push('android.permission.VIBRATE');
+
+        detectedSummaryText.textContent = `الصيغة: ${ext} • التطبيق: ${autoAppName} • الباكيج: ${autoPkg} • الصلاحيات: ${perms.map(p => p.split('.').pop()).join(', ')}`;
+
+        if (updateFields) {
+          document.getElementById('storeAppNameInput').value = autoAppName;
+          document.getElementById('storePackageIdInput').value = autoPkg;
+          renderPerms(perms);
+          saveStore();
+        }
+        return { ext, autoAppName, autoPkg, perms };
+      }
+
+      function updateEditorMeta() {
+        const t = codeEditor.value;
+        const lines = t.split('\n').length;
+        let g = '';
+        for (let i = 1; i <= lines; i++) g += i + '\n';
+        gutter.textContent = g;
+        metricsText.textContent = `${lines} سطر • ${t.length} حرف`;
+        saveDot.className = t.trim() ? 'dot unsaved' : 'dot';
+        saveStatusText.textContent = t.trim() ? 'معدل' : 'فارغ';
+        autoDetectFromCode(false);
+      }
+
+      function renderPerms(selected = ['android.permission.INTERNET']) {
+        const set = new Set(selected);
+        const grid = document.getElementById('permissionsGrid');
+        grid.innerHTML = '';
+        PERMS.forEach(p => {
+          const row = document.createElement('label');
+          row.className = 'perm-tile';
+          row.innerHTML = `<span class="item-title">${esc(p.label)}</span>`;
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'perm-check';
+          cb.dataset.perm = p.key;
+          cb.checked = set.has(p.key);
+          row.appendChild(cb);
+          grid.appendChild(row);
+        });
+      }
+
+      function getCheckedPerms() {
+        const list = [];
+        document.querySelectorAll('.perm-check').forEach(cb => {
+          if (cb.checked && cb.dataset.perm) list.push(cb.dataset.perm);
+        });
+        if (!list.includes('android.permission.INTERNET')) list.unshift('android.permission.INTERNET');
+        return list;
+      }
+
+      function getStore() {
+        let prev = {};
+        try { prev = JSON.parse(localStorage.getItem(K_STORE) || '{}'); } catch (_) {}
+        const pkgRaw = (document.getElementById('storePackageIdInput').value || 'com.codepocket.app').trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+        const pkg = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/.test(pkgRaw) ? pkgRaw : 'com.codepocket.app';
+        return {
+          appName: (document.getElementById('storeAppNameInput').value || 'CodePocketApp').trim() || 'CodePocketApp',
+          packageId: pkg,
+          versionName: (document.getElementById('storeVersionNameInput').value || '1.0.0').trim() || '1.0.0',
+          versionCode: String(Math.max(1, parseInt(document.getElementById('storeVersionCodeInput').value || '1', 10) || 1)),
+          permissions: document.querySelector('.perm-check') ? getCheckedPerms() : (prev.permissions || ['android.permission.INTERNET']),
+          iconDataUrl: prev.iconDataUrl || '',
+          iconName: prev.iconName || ''
+        };
+      }
+
+      function saveStore() {
+        const cfg = getStore();
+        try { localStorage.setItem(K_STORE, JSON.stringify(cfg)); } catch (_) {}
+        loadStoreUI();
+      }
+
+      function loadStoreUI() {
+        let cfg = {};
+        try { cfg = JSON.parse(localStorage.getItem(K_STORE) || '{}'); } catch (_) {}
+        document.getElementById('storeAppNameInput').value = cfg.appName || 'CodePocketApp';
+        document.getElementById('storePackageIdInput').value = cfg.packageId || 'com.codepocket.app';
+        document.getElementById('storeVersionNameInput').value = cfg.versionName || '1.0.0';
+        document.getElementById('storeVersionCodeInput').value = cfg.versionCode || '1';
+        renderPerms(cfg.permissions || ['android.permission.INTERNET']);
+
+        const img = document.getElementById('appIconPreview');
+        const ph = document.getElementById('appIconPlaceholder');
+        const lbl = document.getElementById('appIconNameText');
+        if (cfg.iconDataUrl) {
+          img.src = cfg.iconDataUrl;
+          img.style.display = 'block';
+          ph.style.display = 'none';
+          lbl.textContent = cfg.iconName || 'icon.png';
+        } else {
+          img.src = '';
+          img.style.display = 'none';
+          ph.style.display = 'grid';
+          lbl.textContent = 'بدون أيقونة';
+        }
+      }
+
+      async function inflateDeflateRaw(u8) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('المتصفح لا يدعم فك DEFLATE');
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(u8);
+        writer.close();
+        const buf = await new Response(ds.readable).arrayBuffer();
+        return new Uint8Array(buf);
+      }
+
+      async function extractZipEntries(arrayBuffer) {
+        const dv = new DataView(arrayBuffer);
+        const u8 = new Uint8Array(arrayBuffer);
+        const dec = new TextDecoder();
+        const files = [];
+        let offset = 0;
+
+        while (offset + 30 <= u8.length) {
+          const sig = dv.getUint32(offset, true);
+          if (sig !== 0x04034b50) break;
+          const method = dv.getUint16(offset + 8, true);
+          const compSize = dv.getUint32(offset + 18, true);
+          const nameLen = dv.getUint16(offset + 26, true);
+          const extraLen = dv.getUint16(offset + 28, true);
+          const nameStart = offset + 30;
+          const name = dec.decode(u8.subarray(nameStart, nameStart + nameLen)).replace(/^\/+/, '');
+          const dataStart = nameStart + nameLen + extraLen;
+          const dataEnd = dataStart + compSize;
+          if (dataEnd > u8.length) break;
+
+          if (name && !name.endsWith('/') && !name.startsWith('__MACOSX/') && !/(^|\/)\.[^/]+$/.test(name)) {
+            const raw = u8.subarray(dataStart, dataEnd);
+            let outBytes = raw;
+            if (method === 8) outBytes = await inflateDeflateRaw(raw);
+            else if (method !== 0) { offset = dataEnd; continue; }
+            files.push({ path: name, base64: bytesToB64(outBytes), size: outBytes.length, bytes: outBytes });
+          }
+          offset = dataEnd;
+        }
+        return files;
+      }
+
+      function renderStaged() {
+        document.getElementById('stagedFilesCountLabel').textContent = `ملفات مجهّزة للرفع (${stagedFiles.length})`;
+        const box = document.getElementById('stagedFilesList');
+        box.innerHTML = '';
+        if (!stagedFiles.length) {
+          box.innerHTML = `<div class="app-card"><div class="item-meta"><span class="item-title">لا توجد ملفات إضافية</span><span class="item-sub">اختر ملفات متعددة أو ZIP</span></div></div>`;
+          return;
+        }
+        stagedFiles.forEach((f, i) => {
+          const el = document.createElement('div');
+          el.className = 'app-card';
+          el.innerHTML = `<div class="app-card-icon staged">${SVG_FOLDER}</div><div class="item-meta"><span class="item-title">${esc(f.path)}</span><span class="item-sub">${f.size} بايت</span></div>`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-danger';
+          del.style.minHeight = '32px';
+          del.style.fontSize = '11px';
+          del.textContent = 'حذف';
+          del.onclick = () => { stagedFiles.splice(i, 1); renderStaged(); };
+          el.appendChild(del);
+          box.appendChild(el);
+        });
+      }
+
+      function persistLists() {
+        try {
+          localStorage.setItem(K_PROJ, JSON.stringify(savedProjects));
+          localStorage.setItem(K_TRASH, JSON.stringify(trashProjects));
+        } catch (_) {}
+      }
+
+      function renderLists() {
+        const fBox = document.getElementById('filesList');
+        fBox.innerHTML = '';
+        if (!savedProjects.length) {
+          fBox.innerHTML = `<div class="app-card"><div class="item-meta"><span class="item-title">لا توجد مشاريع محفوظة</span></div></div>`;
+        } else {
+          savedProjects.forEach(p => {
+            const el = document.createElement('div');
+            el.className = 'app-card';
+            el.innerHTML = `<div class="app-card-icon">${SVG_FILE}</div><div class="item-meta"><span class="item-title">${esc(p.name)}</span><span class="item-sub">${p.content.length} حرف</span></div>`;
+            const acts = document.createElement('div');
+            acts.className = 'item-actions';
+
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'btn btn-primary';
+            openBtn.style.minHeight = '32px';
+            openBtn.style.fontSize = '11.5px';
+            openBtn.textContent = 'فتح';
+            openBtn.onclick = () => {
+              activeProjectId = p.id;
+              fileNameInput.value = p.name;
+              codeEditor.value = p.content;
+              updateEditorMeta();
+              autoDetectFromCode(true);
+              closeOverlays();
+              toast('تم فتح ' + p.name, 'ok');
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-danger';
+            delBtn.style.minHeight = '32px';
+            delBtn.style.fontSize = '11.5px';
+            delBtn.textContent = 'سلة';
+            delBtn.onclick = () => {
+              trashProjects.unshift({ ...p });
+              savedProjects = savedProjects.filter(x => x.id !== p.id);
+              persistLists();
+              renderLists();
+            };
+
+            acts.appendChild(openBtn);
+            acts.appendChild(delBtn);
+            el.appendChild(acts);
+            fBox.appendChild(el);
+          });
+        }
+
+        const tBox = document.getElementById('trashList');
+        tBox.innerHTML = '';
+        if (!trashProjects.length) {
+          tBox.innerHTML = `<div class="app-card"><div class="item-meta"><span class="item-title">السلة فارغة</span></div></div>`;
+        } else {
+          trashProjects.forEach(t => {
+            const el = document.createElement('div');
+            el.className = 'app-card';
+            el.innerHTML = `<div class="app-card-icon trash">${SVG_TRASH}</div><div class="item-meta"><span class="item-title">${esc(t.name)}</span></div>`;
+            const acts = document.createElement('div');
+            acts.className = 'item-actions';
+
+            const resBtn = document.createElement('button');
+            resBtn.type = 'button';
+            resBtn.className = 'btn btn-success';
+            resBtn.style.minHeight = '32px';
+            resBtn.style.fontSize = '11.5px';
+            resBtn.textContent = 'استرجاع';
+            resBtn.onclick = () => {
+              trashProjects = trashProjects.filter(x => x.id !== t.id);
+              savedProjects.unshift({ ...t });
+              persistLists();
+              renderLists();
+            };
+
+            const remBtn = document.createElement('button');
+            remBtn.type = 'button';
+            remBtn.className = 'btn btn-danger';
+            remBtn.style.minHeight = '32px';
+            remBtn.style.fontSize = '11.5px';
+            remBtn.textContent = 'حذف';
+            remBtn.onclick = () => {
+              trashProjects = trashProjects.filter(x => x.id !== t.id);
+              persistLists();
+              renderLists();
+            };
+
+            acts.appendChild(resBtn);
+            acts.appendChild(remBtn);
+            el.appendChild(acts);
+            tBox.appendChild(el);
+          });
+        }
+      }
+
+      function closeOverlays() {
+        pocketOverlay.classList.remove('open');
+        githubOverlay.classList.remove('open');
+      }
+
+      function switchMain(v) {
+        const isPrev = v === 'preview';
+        editorView.classList.toggle('active', !isPrev);
+        previewView.classList.toggle('active', isPrev);
+        document.getElementById('navEditorBtn').classList.toggle('active', !isPrev);
+        document.getElementById('navPreviewBtn').classList.toggle('active', isPrev);
+        if (isPrev) {
+          previewInfo.textContent = `معاينة: ${fileNameInput.value}`;
+          previewFrame.srcdoc = codeEditor.value || '<p style="font-family:sans-serif;padding:16px">فارغ</p>';
+        }
+      }
+
+      codeEditor.addEventListener('input', updateEditorMeta);
+      codeEditor.addEventListener('scroll', () => { gutter.scrollTop = codeEditor.scrollTop; });
+      fileNameInput.addEventListener('input', () => autoDetectFromCode(false));
+
+      document.getElementById('themeToggleBtn').onclick = () => {
+        const next = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        rootEl.setAttribute('data-theme', next);
+        localStorage.setItem(K_THEME, next);
+      };
+
+      document.getElementById('saveFileBtn').onclick = () => {
+        const info = autoDetectFromCode(true);
+        const name = (fileNameInput.value.trim() || 'index') + (fileNameInput.value.includes('.') ? '' : info.ext);
+        fileNameInput.value = name;
+        const content = codeEditor.value;
+        if (!content.trim()) return toast('المحتوى فارغ', 'fail');
+        if (activeProjectId) {
+          const i = savedProjects.findIndex(x => x.id === activeProjectId);
+          if (i > -1) savedProjects[i] = { ...savedProjects[i], name, content };
+        } else {
+          activeProjectId = 'p_' + Date.now();
+          savedProjects.unshift({ id: activeProjectId, name, content });
+        }
+        persistLists();
+        renderLists();
+        toast('تم الحفظ', 'ok');
+      };
+
+      document.getElementById('refreshPreviewBtn').onclick = () => switchMain('preview');
+      document.getElementById('navEditorBtn').onclick = () => switchMain('editor');
+      document.getElementById('navPreviewBtn').onclick = () => switchMain('preview');
+      document.getElementById('navPocketBtn').onclick = () => {
+        githubOverlay.classList.remove('open');
+        pocketOverlay.classList.add('open');
+        renderStaged();
+        renderLists();
+        loadStoreUI();
+      };
+      document.getElementById('navGithubBtn').onclick = () => {
+        pocketOverlay.classList.remove('open');
+        githubOverlay.classList.add('open');
+      };
+
+      document.getElementById('closePocketBtn').onclick = closeOverlays;
+      document.getElementById('closeGithubBtn').onclick = closeOverlays;
+      pocketOverlay.onclick = e => { if (e.target === pocketOverlay) closeOverlays(); };
+      githubOverlay.onclick = e => { if (e.target === githubOverlay) closeOverlays(); };
+
+      document.querySelectorAll('.pocket-tab').forEach(tab => {
+        tab.onclick = () => {
+          document.querySelectorAll('.pocket-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.pocket-section').forEach(s => s.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('ptab-' + tab.dataset.ptab).classList.add('active');
+        };
+      });
+
+      document.getElementById('autoDetectNowBtn').onclick = () => {
+        autoDetectFromCode(true);
+        toast('تم التحديد التلقائي للصيغة والإعدادات والصلاحيات', 'ok');
+      };
+      document.getElementById('autoFillStoreBtn').onclick = () => {
+        autoDetectFromCode(true);
+        toast('تم ملء الإعدادات والصلاحيات تلقائياً', 'ok');
+      };
+
+      document.getElementById('copyAllBtn').onclick = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(codeEditor.value);
+          } else {
+            throw new Error('no clipboard');
+          }
+        } catch (_) {
+          codeEditor.select();
+          document.execCommand('copy');
+        }
+        toast('تم النسخ', 'ok');
+      };
+
+      document.getElementById('pasteCodeBtn').onclick = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const t = await navigator.clipboard.readText();
+            if (t) {
+              codeEditor.value += t;
+              updateEditorMeta();
+              autoDetectFromCode(true);
+              return toast('تم اللصق والتحديد التلقائي', 'ok');
+            }
+          }
+          toast('الصق من لوحة المفاتيح', 'fail');
+        } catch (_) {
+          toast('الصق من لوحة المفاتيح', 'fail');
+        }
+      };
+
+      document.getElementById('formatCodeBtn').onclick = () => {
+        const raw = codeEditor.value.trim();
+        if (!raw) return;
+        const ext = detectExt(fileNameInput.value, raw);
+        if (ext === '.json') {
+          try { codeEditor.value = JSON.stringify(JSON.parse(raw), null, 2); updateEditorMeta(); return toast('تم تنسيق JSON', 'ok'); }
+          catch (_) { return toast('خطأ JSON', 'fail'); }
+        }
+        codeEditor.value = raw.split('\n').map(l => l.trimEnd()).join('\n');
+        updateEditorMeta();
+        toast('تم التنسيق', 'ok');
+      };
+
+      document.getElementById('downloadFileBtn').onclick = () => {
+        const blob = new Blob([codeEditor.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileNameInput.value || 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+
+      document.getElementById('clearEditorBtn').onclick = () => {
+        codeEditor.value = '';
+        activeProjectId = null;
+        updateEditorMeta();
+        toast('تم التفريغ');
+      };
+
+      const multiInput = document.getElementById('multiFileInput');
+      document.getElementById('multiUploadBtn').onclick = () => { multiInput.value = ''; multiInput.click(); };
+      multiInput.onchange = async () => {
+        const list = Array.from(multiInput.files || []);
+        if (!list.length) return;
+        let count = 0;
+        for (const f of list) {
+          if (/\.zip$/i.test(f.name)) {
+            try {
+              const entries = await extractZipEntries(await f.arrayBuffer());
+              for (const item of entries) {
+                stagedFiles = stagedFiles.filter(x => x.path !== item.path);
+                stagedFiles.push({ path: item.path, base64: item.base64, size: item.size });
+                count++;
+                if (!codeEditor.value.trim() && /\.(html|htm|js|css|json)$/i.test(item.path)) {
+                  fileNameInput.value = item.path.split('/').pop();
+                  codeEditor.value = new TextDecoder().decode(item.bytes);
+                  updateEditorMeta();
+                  autoDetectFromCode(true);
+                }
+              }
+            } catch (e) { toast('ZIP: ' + e.message, 'fail'); }
+          } else {
+            const bytes = new Uint8Array(await f.arrayBuffer());
+            stagedFiles = stagedFiles.filter(x => x.path !== f.name);
+            stagedFiles.push({ path: f.name, base64: bytesToB64(bytes), size: bytes.length });
+            count++;
+          }
+        }
+        renderStaged();
+        if (count) toast(`تم تجهيز ${count} ملف`, 'ok');
+      };
+
+      document.getElementById('clearStagedFilesBtn').onclick = () => { stagedFiles = []; renderStaged(); };
+
+      const singleInput = document.getElementById('fileImportInput');
+      document.getElementById('importFileBtn').onclick = () => { singleInput.value = ''; singleInput.click(); };
+      singleInput.onchange = async () => {
+        const f = singleInput.files && singleInput.files[0];
+        if (!f) return;
+        fileNameInput.value = f.name;
+        codeEditor.value = await f.text();
+        activeProjectId = null;
+        updateEditorMeta();
+        autoDetectFromCode(true);
+        toast('تم الاستيراد', 'ok');
+      };
+
+      document.getElementById('newEmptyProjectBtn').onclick = () => {
+        if (codeEditor.value.trim()) {
+          savedProjects.unshift({ id: 'p_' + Date.now(), name: fileNameInput.value || 'index.html', content: codeEditor.value });
+          persistLists();
+          renderLists();
+        }
+        activeProjectId = null;
+        codeEditor.value = '';
+        fileNameInput.value = 'index.html';
+        updateEditorMeta();
+        toast('تم الحفظ والتفريغ', 'ok');
+      };
+
+      document.getElementById('discardCurrentBtn').onclick = () => {
+        activeProjectId = null;
+        codeEditor.value = '';
+        updateEditorMeta();
+        toast('تم الإهمال');
+      };
+
+      document.getElementById('emptyTrashBtn').onclick = () => {
+        trashProjects = [];
+        persistLists();
+        renderLists();
+      };
+
+      const iconInput = document.getElementById('appIconInput');
+      document.getElementById('pickIconBtn').onclick = () => { iconInput.value = ''; iconInput.click(); };
+      iconInput.onchange = () => {
+        const f = iconInput.files && iconInput.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const cfg = getStore();
+          cfg.iconDataUrl = String(r.result || '');
+          cfg.iconName = f.name;
+          localStorage.setItem(K_STORE, JSON.stringify(cfg));
+          loadStoreUI();
+          toast('تم اختيار الأيقونة', 'ok');
+        };
+        r.readAsDataURL(f);
+      };
+
+      document.getElementById('clearIconBtn').onclick = () => {
+        const cfg = getStore();
+        cfg.iconDataUrl = '';
+        cfg.iconName = '';
+        localStorage.setItem(K_STORE, JSON.stringify(cfg));
+        loadStoreUI();
+      };
+
+      document.getElementById('saveStoreConfigBtn').onclick = () => {
+        saveStore();
+        toast('تم حفظ الإعدادات', 'ok');
+      };
+
+      document.getElementById('searchInput').oninput = () => {
+        const q = document.getElementById('searchInput').value;
+        const c = q ? codeEditor.value.split(q).length - 1 : 0;
+        document.getElementById('matchCounter').textContent = `${c} نتيجة`;
+      };
+      document.getElementById('replaceAllBtn').onclick = () => {
+        const q = document.getElementById('searchInput').value;
+        const r = document.getElementById('replaceInput').value;
+        if (!q) return;
+        codeEditor.value = codeEditor.value.split(q).join(r);
+        updateEditorMeta();
+        toast('تم الاستبدال', 'ok');
+      };
+
+      // GitHub auto-create repo + files + workflow + build
+      const ghUser = document.getElementById('ghUserInput');
+      const ghToken = document.getElementById('ghTokenInput');
+      const ghRepo = document.getElementById('ghRepoInput');
+      const ghSelect = document.getElementById('ghRepoSelect');
+
+      function loadGH() {
+        try {
+          const c = JSON.parse(localStorage.getItem(K_GH) || '{}');
+          if (c.user) ghUser.value = c.user;
+          if (c.token) ghToken.value = c.token;
+          if (c.repo) ghRepo.value = c.repo;
+          const repos = JSON.parse(localStorage.getItem(K_REPOS) || '[]');
+          if (repos.length) fillRepos(repos, c.repo || '');
+        } catch (_) {}
+      }
+
+      function fillRepos(names, sel = '') {
+        ghSelect.innerHTML = '<option value="">-- اختر مستودعاً --</option>';
+        names.forEach(n => {
+          const o = document.createElement('option');
+          o.value = n; o.textContent = n;
+          if (n === sel) o.selected = true;
+          ghSelect.appendChild(o);
+        });
+      }
+
+      ghSelect.onchange = () => { if (ghSelect.value) ghRepo.value = ghSelect.value; };
+
+      async function ghFetch(url, token, method = 'GET', body = null) {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: body ? JSON.stringify(body) : null
+        });
+        let data = {};
+        try { data = await res.json(); } catch (_) {}
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      async function ensureRepoExists(user, repo, token) {
+        const check = await ghFetch(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}`, token);
+        if (check.ok) {
+          return { ok: true, branch: (check.data && check.data.default_branch) || 'main', created: false };
+        }
+        if (check.status === 404) {
+          const createRes = await ghFetch('https://api.github.com/user/repos', token, 'POST', {
+            name: repo,
+            private: false,
+            auto_init: true
+          });
+          if (createRes.ok) {
+            await new Promise(r => setTimeout(r, 1500));
+            return { ok: true, branch: (createRes.data && createRes.data.default_branch) || 'main', created: true };
+          }
+          return { ok: false, error: `تعذر إنشاء المستودع تلقائياً (${createRes.status}): ${createRes.data.message || ''}` };
+        }
+        return { ok: false, error: `تعذر الوصول للمستودع (${check.status}): ${check.data.message || ''}` };
+      }
+
+      async function putFile(user, repo, branch, path, b64, token, msg) {
+        const clean = path.replace(/^\/+/, '');
+        const enc = clean.split('/').map(encodeURIComponent).join('/');
+        const ex = await ghFetch(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/${enc}?ref=${encodeURIComponent(branch)}`, token);
+        const payload = { message: msg, content: b64, branch };
+        if (ex.ok && ex.data && ex.data.sha) payload.sha = ex.data.sha;
+        return ghFetch(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/contents/${enc}`, token, 'PUT', payload);
+      }
+
+      function setUpProg(p, txt, cls = '') {
+        document.getElementById('uploadBarFill').style.width = p + '%';
+        document.getElementById('uploadBarFill').className = 'fill ' + cls;
+        document.getElementById('uploadPercentLabel').textContent = p + '%';
+        document.getElementById('uploadStageLabel').textContent = txt;
+      }
+
+      function setBdProg(p, txt, cls = 'build') {
+        document.getElementById('buildBarFill').style.width = p + '%';
+        document.getElementById('buildBarFill').className = 'fill ' + cls;
+        document.getElementById('buildPercentLabel').textContent = p + '%';
+        document.getElementById('buildStageLabel').textContent = txt;
+      }
+
+      function showBanner(msg, ok) {
+        const b = document.getElementById('ghResultBanner');
+        b.textContent = msg;
+        b.className = 'result-banner show ' + (ok ? 'ok' : 'fail');
+      }
+
+      document.getElementById('verifyAndLoadReposBtn').onclick = async () => {
+        if (busy) return;
+        const u = ghUser.value.trim(), t = ghToken.value.trim(), r = ghRepo.value.trim();
+        if (!u || !t) return showBanner('أدخل اسم المستخدم والتوكن', false);
+        localStorage.setItem(K_GH, JSON.stringify({ user: u, token: t, repo: r }));
+        busy = true;
+        try {
+          const res = await ghFetch('https://api.github.com/user/repos?per_page=100&sort=updated', t);
+          if (!res.ok || !Array.isArray(res.data)) return showBanner(`خطأ (${res.status}): ${res.data.message || 'تحقق من التوكن'}`, false);
+          const names = res.data.map(x => x.name);
+          localStorage.setItem(K_REPOS, JSON.stringify(names));
+          fillRepos(names, r);
+          showBanner(`تم جلب ${names.length} مستودع بنجاح`, true);
+        } catch (e) { showBanner('خطأ اتصال: ' + e.message, false); }
+        finally { busy = false; }
+      };
+
+      document.getElementById('pushGithubBtn').onclick = async () => {
+        if (busy) return;
+        const u = ghUser.value.trim(), t = ghToken.value.trim();
+        let r = ghRepo.value.trim();
+        if (!u || !t) return showBanner('أدخل اسم المستخدم والتوكن', false);
+
+        const autoInfo = autoDetectFromCode(true);
+        if (!r) {
+          r = (autoInfo.autoAppName || 'codepocket-app').toLowerCase().replace(/[^a-z0-9-]/g, '-') || 'codepocket-app';
+          ghRepo.value = r;
+        }
+        localStorage.setItem(K_GH, JSON.stringify({ user: u, token: t, repo: r }));
+
+        const storeCfg = getStore();
+        const fileName = (fileNameInput.value.trim() || 'index') + (fileNameInput.value.includes('.') ? '' : autoInfo.ext);
+        fileNameInput.value = fileName;
+
+        busy = true;
+        document.getElementById('releaseBox').classList.remove('show');
+        document.getElementById('apkRow').style.display = 'none';
+        setBdProg(0, 'البناء: في الانتظار', 'build');
+
+        try {
+          setUpProg(15, 'التحقق من المستودع أو إنشاؤه تلقائياً...', '');
+          const repoInfo = await ensureRepoExists(u, r, t);
+          if (!repoInfo.ok) {
+            setUpProg(100, 'فشل إعداد المستودع', 'fail');
+            return showBanner(repoInfo.error, false);
+          }
+          const branch = repoInfo.branch || 'main';
+          const startedAt = Date.now();
+
+          setUpProg(35, 'إنشاء Workflow وإعدادات التطبيق تلقائياً...', '');
+          const wfRes = await putFile(u, r, branch, '.github/workflows/build.yml', strToB64(WORKFLOW_YML), t, 'Auto-create APK workflow');
+          if (!wfRes.ok) {
+            setUpProg(100, 'فشل إنشاء Workflow', 'fail');
+            return showBanner(`تعذر إنشاء ملف Workflow (${wfRes.status}): ${wfRes.data.message || 'تأكد من صلاحيات التوكن'}`, false);
+          }
+
+          await putFile(u, r, branch, 'app-config.json', strToB64(JSON.stringify(storeCfg, null, 2)), t, 'Auto-create app-config.json');
+
+          if (storeCfg.iconDataUrl && storeCfg.iconDataUrl.includes(',')) {
+            await putFile(u, r, branch, 'icon.png', storeCfg.iconDataUrl.split(',')[1], t, 'Auto-create icon.png');
+          }
+
+          for (const sf of stagedFiles) {
+            await putFile(u, r, branch, sf.path, sf.base64, t, 'Auto-create ' + sf.path);
+          }
+
+          const codeToPush = codeEditor.value.trim() ? codeEditor.value : '<!DOCTYPE html><html><head><title>App</title></head><body><h1>Ready</h1></body></html>';
+          setUpProg(85, `إنشاء/تحديث ${fileName}...`, '');
+          const pRes = await putFile(u, r, branch, fileName, strToB64(codeToPush), t, 'Auto-create ' + fileName);
+          if (!pRes.ok) {
+            setUpProg(100, 'فشل رفع الملف', 'fail');
+            return showBanner(`فشل رفع الملف (${pRes.status}): ${pRes.data.message || ''}`, false);
+          }
+
+          setUpProg(100, repoInfo.created ? 'تم إنشاء المستودع والملفات تلقائياً' : 'تم إنشاء/تحديث الملفات تلقائياً', 'ok');
+          setBdProg(20, 'جاري تتبع البناء...', 'build');
+          showBanner('تم إنشاء الملفات تلقائياً في GitHub، جاري بناء APK...', true);
+
+          for (let i = 1; i <= 55; i++) {
+            await new Promise(res => setTimeout(res, 4000));
+            const runs = await ghFetch(`https://api.github.com/repos/${encodeURIComponent(u)}/${encodeURIComponent(r)}/actions/runs?per_page=5`, t);
+            const list = (runs.data && runs.data.workflow_runs) || [];
+            const run = list.find(x => Date.parse(x.created_at || '') >= startedAt - 15000) || list[0];
+            if (!run) continue;
+            if (run.status === 'completed') {
+              if (run.conclusion === 'success') {
+                setBdProg(100, 'نجح البناء', 'ok');
+                const arts = await ghFetch(`https://api.github.com/repos/${encodeURIComponent(u)}/${encodeURIComponent(r)}/actions/runs/${run.id}/artifacts`, t);
+                const items = (arts.data && arts.data.artifacts) || [];
+                latestApkArtifact = items.find(a => !a.expired) || null;
+                if (latestApkArtifact) {
+                  document.getElementById('apkLabel').textContent = latestApkArtifact.name;
+                  document.getElementById('apkRow').style.display = 'flex';
+                  document.getElementById('releaseBox').classList.add('show');
+                }
+                showBanner('نجح بناء APK وهو جاهز للتنزيل.', true);
+              } else {
+                setBdProg(100, 'فشل البناء: ' + run.conclusion, 'fail');
+                showBanner(`فشل البناء (${run.conclusion}). الرابط: ${run.html_url || ''}`, false);
+              }
+              return;
+            }
+            setBdProg(Math.min(90, 20 + i * 2), `البناء جارٍ (${run.status})...`, 'build');
+          }
+          showBanner('البناء ما زال مستمراً في GitHub Actions.', true);
+        } catch (e) {
+          showBanner('خطأ: ' + e.message, false);
+        } finally {
+          busy = false;
+        }
+      };
+
+      document.getElementById('downloadApkBtn').onclick = async () => {
+        if (!latestApkArtifact) return;
+        const t = ghToken.value.trim();
+        const res = await fetch(latestApkArtifact.archive_download_url, { headers: { 'Authorization': `Bearer ${t}` } });
+        if (!res.ok) return toast('تعذر تنزيل APK', 'fail');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${latestApkArtifact.name}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('بدأ التنزيل', 'ok');
+      };
+
+      rootEl.setAttribute('data-theme', localStorage.getItem(K_THEME) || 'dark');
+      loadGH();
+      loadStoreUI();
+      renderStaged();
+      renderLists();
+      updateEditorMeta();
+    })();
+  </script>
+</body>
+</html>
